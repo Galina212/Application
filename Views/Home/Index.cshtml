@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<div class="container mt-5 text-center">
+    <h1 class="text-primary fw-bold mb-3">Добре дошли в библиотечното уеб приложение</h1>
+    <p class="lead text-secondary mb-4">
+        Създадено от <b>Галина Борисова</b> – студент по „Информационни технологии в институционална и корпоративна среда“.
+        Това приложение е част от учебен проект по ASP.NET Core MVC и представя модерен начин
+        за управление на книги, читатели и заемания в библиотечна среда.
+    </p>
+
+    <!--  Снимка -->
+    <img src="~/images/viber_image.jpg"
+         alt="Библиотека и книги"
+         class="img-fluid rounded shadow mb-4"
+         style="max-width: 650px; transition: transform 0.3s ease-in-out;"
+         onmouseover="this.style.transform='scale(1.05)'"
+         onmouseout="this.style.transform='scale(1)'">
+
+    <div class="mt-4">
+        <a asp-controller="Books" asp-action="Index" class="btn btn-primary btn-lg me-2">
+            <i class="bi bi-book"></i> Разгледай книгите
+        </a>
+        <a asp-controller="Readers" asp-action="Index" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-people"></i> Виж читателите
+        </a>
+    </div>
+</div>

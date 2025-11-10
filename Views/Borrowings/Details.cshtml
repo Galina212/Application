@@ -1,0 +1,75 @@
+﻿@model Application.Models.Borrowing
+
+@{
+    ViewData["Title"] = "Детайли за заемане";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">
+        <i class="bi bi-info-circle"></i> Детайли за заемане
+    </h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <dl class="row">
+                <!-- 📖 Книга -->
+                <dt class="col-sm-3 fw-semibold">Книга</dt>
+                <dd class="col-sm-9">@Model.Book?.Title</dd>
+
+                <!-- 👤 Читател -->
+                <dt class="col-sm-3 fw-semibold">Читател</dt>
+                <dd class="col-sm-9">@Model.Reader?.Name</dd>
+
+                <!-- 📅 Дата на заемане -->
+                <dt class="col-sm-3 fw-semibold">Дата на заемане</dt>
+                <dd class="col-sm-9">@Model.BorrowDate.ToString("dd.MM.yyyy")</dd>
+
+                <!-- 📆 Дата на връщане -->
+                <dt class="col-sm-3 fw-semibold">Дата на връщане</dt>
+                <dd class="col-sm-9">
+                    @if (Model.ReturnDate == null)
+                    {
+                        <span class="text-danger fw-semibold">Още не е върната</span>
+                    }
+                    else
+                    {
+                        <span class="text-success fw-semibold">@Model.ReturnDate?.ToString("dd.MM.yyyy")</span>
+                    }
+                </dd>
+
+                <!-- 🔖 Статус -->
+                <dt class="col-sm-3 fw-semibold">Статус</dt>
+                <dd class="col-sm-9">
+                    @if (Model.ReturnDate == null)
+                    {
+                        <span class="badge bg-warning text-dark p-2">
+                            <i class="bi bi-hourglass-split"></i> Заета
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success p-2">
+                            <i class="bi bi-check-circle"></i> Върната
+                        </span>
+                    }
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-between">
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Обратно към списъка
+        </a>
+
+        @if (Model.ReturnDate == null)
+        {
+            <form asp-action="Return" method="post" class="d-inline">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-warning text-white">
+                    <i class="bi bi-arrow-return-left"></i> Върни книгата
+                </button>
+            </form>
+        }
+    </div>
+</div>

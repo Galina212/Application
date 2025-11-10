@@ -1,0 +1,52 @@
+﻿@model Application.Models.Reader
+
+@{
+    ViewData["Title"] = "Добавяне на читател";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">
+        <i class="bi bi-person-plus"></i> Добавяне на нов читател
+    </h2>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-semibold">Име на читателя</label>
+                    <input asp-for="Name" class="form-control" placeholder="Въведете трите имена" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">Имейл</label>
+                    <input asp-for="Email" class="form-control" placeholder="Въведете имейл адрес" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="BorrowedBook" class="form-label fw-semibold">Заета книга (ако има)</label>
+                    <input asp-for="BorrowedBook" class="form-control" placeholder="Въведете заглавие на книгата" />
+                    <span asp-validation-for="BorrowedBook" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success shadow-sm">
+                        <i class="bi bi-check-circle"></i> Добави читател
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Назад към списъка
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

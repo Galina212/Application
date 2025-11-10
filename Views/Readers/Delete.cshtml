@@ -1,0 +1,40 @@
+﻿@model Application.Models.Reader
+
+@{
+    ViewData["Title"] = "Изтриване на читател";
+}
+
+<div class="container mt-4">
+    <h2 class="text-danger mb-3">
+        <i class="bi bi-trash"></i> Изтриване на читател
+    </h2>
+
+    <h5 class="text-secondary mb-4">
+        Сигурни ли сте, че искате да изтриете този читател?
+    </h5>
+
+    <div class="card shadow-sm border-danger mb-4" style="max-width: 600px;">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4 fw-semibold">Име на читателя</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Name)</dd>
+
+                <dt class="col-sm-4 fw-semibold">Имейл</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+
+                <dt class="col-sm-4 fw-semibold">Заета книга</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.BorrowedBook)</dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete" class="d-flex gap-2">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash-fill"></i> Изтрий
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Обратно към списъка
+        </a>
+    </form>
+</div>

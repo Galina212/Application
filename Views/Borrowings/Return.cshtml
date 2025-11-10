@@ -1,0 +1,19 @@
+﻿@model Application.Models.Borrowing
+
+@{
+    ViewData["Title"] = "Връщане на книга";
+}
+
+<h2 class="text-primary mb-4">🔄 Връщане на книга</h2>
+
+<div class="card shadow p-4">
+    <h5>Читател: <b>@Model.Reader?.Name</b></h5>
+    <h5>Книга: <b>@Model.Book?.Title</b></h5>
+    <h6>Дата на заемане: @Model.BorrowDate.ToShortDateString()</h6>
+
+    <form asp-action="Return" method="post" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-success">✅ Потвърди връщане</button>
+        <a asp-action="Index" class="btn btn-secondary">⬅ Назад</a>
+    </form>
+</div>

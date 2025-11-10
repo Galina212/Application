@@ -1,0 +1,27 @@
+﻿@model Application.Models.Borrowing
+
+@{
+    ViewData["Title"] = "Ново заемане";
+}
+
+<h2 class="text-primary">➕ Ново заемане</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Книга</label>
+        <select asp-for="BookId" asp-items="ViewBag.BookId" class="form-select"></select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Читател</label>
+        <select asp-for="ReaderId" asp-items="ViewBag.ReaderId" class="form-select"></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BorrowDate" class="form-label"></label>
+        <input asp-for="BorrowDate" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">💾 Запази</button>
+    <a asp-action="Index" class="btn btn-secondary">⬅ Назад</a>
+</form>

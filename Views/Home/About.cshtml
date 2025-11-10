@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "За проекта";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">ℹ️ За проекта MyLibraryWebApp</h2>
+
+    <div class="card shadow p-4">
+        <p class="fs-5">
+            <strong>MyLibraryWebApp</strong> е уеб приложение, разработено от <b>Галина Борисова, факултетен номер -117икз, </b> в рамките на курса по
+            <i>Информационни технологии в институционална и корпоративна среда</i> – УниБИТ, 2025 г.
+        </p>
+
+        <p>
+            Основната цел на проекта е да предостави лесен и удобен начин за управление на библиотечни данни:
+            книги, читатели и заемания. Приложението позволява добавяне, редактиране и изтриване на записи,
+            както и автоматично следене на заемани книги и налични копия.
+        </p>
+
+        <h5 class="mt-4 text-secondary">🧩 Използвани технологии</h5>
+        <ul>
+            <li>ASP.NET Core MVC (Model–View–Controller архитектура)</li>
+            <li>Entity Framework Core 8 с база данни SQL Server</li>
+            <li>Bootstrap 5 и Bootstrap Icons за стил и отзивчив дизайн</li>
+            <li>Razor Pages и TempData за динамично съдържание и известия</li>
+        </ul>
+
+        <h5 class="mt-4 text-secondary">📚 Основни функционалности</h5>
+        <ul>
+            <li>Списък с книги – добавяне, редактиране, търсене и показване на корици</li>
+            <li>Списък с читатели – управление на потребители и техните заемания</li>
+            <li>Списък със заемания – регистриране на ново заемане и връщане на книга</li>
+            <li>Съобщения за успех и грешка чрез Bootstrap alerts</li>
+        </ul>
+
+        <h5 class="mt-4 text-secondary">⚙️ Архитектура на проекта (MVC)</h5>
+        <p>
+            Проектът следва архитектурния модел <b>MVC – Model, View, Controller</b>, който разделя логиката, визуализацията и обработката на данните.
+            Това осигурява по-добра поддръжка, повторна употреба на кода и ясно разделение на отговорностите.
+        </p>
+
+
+
+        <p>
+            🔹 <b>Model (Модел)</b> – представлява данните и бизнес логиката на приложението.
+            В този проект това са класовете <code>Book</code>, <code>Reader</code> и <code>Borrowing</code>,
+            които се свързват с базата данни чрез <b>Entity Framework Core</b>.
+
+            <br />🔹 <b>View (Изглед)</b> – отговаря за визуализацията към потребителя чрез <b>Razor страници</b>
+            (например <code>Books/Index.cshtml</code> и <code>Readers/Create.cshtml</code>).
+
+            <br />🔹 <b>Controller (Контролер)</b> – приема заявките от потребителя, обработва ги и връща подходящ изглед.
+            Например <code>BooksController</code> обработва действия като <i>Index, Create, Edit, Delete</i>.
+        </p>
+
+        <h5 class="mt-4 text-secondary">📂 Примерна структура на проекта</h5>
+        <pre class="bg-light p-3 rounded border">
+Application/
+ ├── Controllers/
+ │    ├── HomeController.cs
+ │    ├── BooksController.cs
+ │    ├── ReadersController.cs
+ │    └── BorrowingsController.cs
+ ├── Models/
+ │    ├── Book.cs
+ │    ├── Reader.cs
+ │    └── Borrowing.cs
+ ├── Data/
+ │    └── ApplicationDbContext.cs
+ ├── Views/
+ │    ├── Home/
+ │    │    ├── Index.cshtml
+ │    │    └── About.cshtml
+ │    ├── Books/
+ │    ├── Readers/
+ │    └── Borrowings/
+ └── wwwroot/
+      ├── css/
+      ├── js/
+      └── images/
+        </pre>
+
+        <h5 class="mt-4 text-secondary"> Автор</h5>
+        <p>
+            <b>Галина Борисова</b> – студентка в УниБИТ, специалност „Информационни технологии в институционална и корпоративна среда“.
+            <br />E-mail: <a href="mailto:117ikz@unibit.bg">117ikz@unibit.bg</a>
+        </p>
+    </div>
+</div>

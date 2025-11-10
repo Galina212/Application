@@ -1,0 +1,57 @@
+﻿@model Application.Models.Book
+
+@{
+    ViewData["Title"] = "Детайли за книга";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">
+        <i class="bi bi-book-half"></i> Детайли за книга
+    </h2>
+
+    <div class="card shadow-sm border-0 p-4" style="max-width: 700px;">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-4 text-center">
+                @if (!string.IsNullOrEmpty(Model.CoverImage))
+                {
+                    <img src="@Model.CoverImage" alt="Корица на книгата" class="img-fluid rounded border shadow-sm" />
+                }
+                else
+                {
+                    <div class="bg-light text-muted p-4 rounded">
+                        <i class="bi bi-image" style="font-size: 2rem;"></i>
+                        <p class="mt-2 mb-0">Няма изображение</p>
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-8">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 fw-bold text-secondary">Заглавие:</dt>
+                    <dd class="col-sm-7">@Model.Title</dd>
+
+                    <dt class="col-sm-5 fw-bold text-secondary">Автор:</dt>
+                    <dd class="col-sm-7">@Model.Author</dd>
+
+                    <dt class="col-sm-5 fw-bold text-secondary">Жанр:</dt>
+                    <dd class="col-sm-7">@Model.Genre</dd>
+
+                    <dt class="col-sm-5 fw-bold text-secondary">Година на издаване:</dt>
+                    <dd class="col-sm-7">@Model.Year</dd>
+
+                    <dt class="col-sm-5 fw-bold text-secondary">Налични копия:</dt>
+                    <dd class="col-sm-7">@Model.AvailableCopies</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            ✏️ Редактирай
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            ⬅️ Обратно към списъка
+        </a>
+    </div>
+</div>

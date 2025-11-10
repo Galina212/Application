@@ -1,0 +1,44 @@
+﻿@model Application.Models.Reader
+
+@{
+    ViewData["Title"] = "Детайли за читател";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">
+        <i class="bi bi-person-lines-fill"></i> Детайли за читател
+    </h2>
+
+    <div class="card shadow-sm p-4 mb-3">
+        <dl class="row">
+            <dt class="col-sm-3 fw-bold">Име на читателя</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3 fw-bold">Имейл</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.Email))
+                {
+                    <a href="mailto:@Model.Email">@Model.Email</a>
+                }
+                else
+                {
+                    <span class="text-muted">Няма имейл</span>
+                }
+            </dd>
+
+            <dt class="col-sm-3 fw-bold">Заета книга</dt>
+            <dd class="col-sm-9">
+                @(string.IsNullOrEmpty(Model.BorrowedBook) ? "Няма заета книга" : Model.BorrowedBook)
+            </dd>
+        </dl>
+    </div>
+
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            ✏️ Редактирай
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            ⬅️ Обратно към списъка
+        </a>
+    </div>
+</div>
