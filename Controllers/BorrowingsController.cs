@@ -18,7 +18,7 @@ namespace Application.Controllers
 			_context = context;
 		}
 
-		// 📋 Списък със заемания
+		//  Списък със заемания
 		public async Task<IActionResult> Index()
 		{
 			var borrowings = _context.Borrowings
@@ -28,7 +28,7 @@ namespace Application.Controllers
 			return View(await borrowings.ToListAsync());
 		}
 
-		// ➕ Създаване на ново заемане
+		//  Създаване на ново заемане
 		public IActionResult Create()
 		{
 			ViewData["BookId"] = new SelectList(_context.Books, "Id", "Title");
@@ -62,7 +62,7 @@ namespace Application.Controllers
 			return View(borrowing);
 		}
 
-		// 📘 Връщане на книга
+		//  Връщане на книга
 		public async Task<IActionResult> Return(int? id)
 		{
 			if (id == null)

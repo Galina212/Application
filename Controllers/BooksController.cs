@@ -20,7 +20,7 @@ namespace Application.Controllers
 			_context = context;
 		}
 
-		// 📘 СПИСЪК С КНИГИ + ТЪРСЕНЕ
+		//  СПИСЪК С КНИГИ + ТЪРСЕНЕ
 		public async Task<IActionResult> Index(string searchTitle, string searchAuthor, string searchGenre)
 		{
 			// Запазваме текущите филтри, за да ги покажем в полетата
@@ -42,7 +42,7 @@ namespace Application.Controllers
 			return View(await books.ToListAsync());
 		}
 
-		// 📖 ДЕТАЙЛИ
+		//  ДЕТАЙЛИ
 		public async Task<IActionResult> Details(int? id)
 		{
 			if (id == null)
@@ -55,13 +55,13 @@ namespace Application.Controllers
 			return View(book);
 		}
 
-		// ➕ ДОБАВЯНЕ НА КНИГА (GET)
+		//  ДОБАВЯНЕ НА КНИГА (GET)
 		public IActionResult Create()
 		{
 			return View();
 		}
 
-		// ➕ ДОБАВЯНЕ НА КНИГА (POST)
+		//  ДОБАВЯНЕ НА КНИГА (POST)
 		[HttpPost]
 		[ValidateAntiForgeryToken]
 		public async Task<IActionResult> Create(Book book, IFormFile? coverImageFile)
@@ -189,7 +189,7 @@ namespace Application.Controllers
 			var book = await _context.Books.FindAsync(id);
 			if (book != null)
 			{
-				// 🧹 Изтриване и на файла от wwwroot/images
+				//  Изтриване и на файла от wwwroot/images
 				if (!string.IsNullOrEmpty(book.CoverImage))
 				{
 					var imagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", book.CoverImage.TrimStart('/'));

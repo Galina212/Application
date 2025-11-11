@@ -23,7 +23,7 @@ namespace Application.Controllers
 			return View();
 		}
 
-		// % Добавен метод за страницата "За проекта"
+		//  Добавен метод за страницата "За проекта"
 		public IActionResult About()
 		{
 			ViewData["Title"] = "За проекта";

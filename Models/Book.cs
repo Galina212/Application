@@ -6,12 +6,12 @@ namespace Application.Models
 	{
 		public int Id { get; set; }
 
-		// 📘 Заглавие на книгата
+		//  Заглавие на книгата
 		[Required(ErrorMessage = "Въведете заглавие")]
 		[Display(Name = "Заглавие")]
 		public string? Title { get; set; }
 
-		// ✍ Автор
+		//  Автор
 		[Required(ErrorMessage = "Въведете автор")]
 		[Display(Name = "Автор")]
 		public string? Author { get; set; }

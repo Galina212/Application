@@ -14,14 +14,14 @@ namespace Application.Models
 		[Display(Name = "Дата на връщане")]
 		public DateTime? ReturnDate { get; set; }
 
-		// 🔹 Връзка към Book
+		//  Връзка към Book
 		[Display(Name = "Книга")]
 		public int BookId { get; set; }
 
 		[ForeignKey("BookId")]
 		public Book? Book { get; set; }
 
-		// 🔹 Връзка към Reader
+		//  Връзка към Reader
 		[Display(Name = "Читател")]
 		public int ReaderId { get; set; }
 

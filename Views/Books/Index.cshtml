@@ -9,7 +9,7 @@
         <i class="bi bi-book-half"></i> Списък с книги
     </h2>
 
-    <!-- 🔍 Форма за търсене -->
+    <!--  Форма за търсене -->
     <form asp-action="Index" method="get" class="row g-3 mb-4">
         <div class="col-md-4">
             <input type="text" name="searchTitle" class="form-control" placeholder="Търси по заглавие..." value="@ViewData["CurrentTitleFilter"]" />
@@ -21,12 +21,12 @@
             <input type="text" name="searchGenre" class="form-control" placeholder="Търси по жанр..." value="@ViewData["CurrentGenreFilter"]" />
         </div>
         <div class="col-md-2 d-flex gap-2">
-            <!-- 🔵 Бутон за търсене -->
+            <!--  Бутон за търсене -->
             <button type="submit" class="btn btn-primary w-50" title="Търси">
                 <i class="bi bi-search"></i>
             </button>
 
-            <!-- 🔴 Бутон за изчистване -->
+            <!--  Бутон за изчистване -->
             <a asp-action="Index" class="btn btn-danger w-50" title="Изчисти филтъра">
                 <i class="bi bi-trash"></i>
             </a>

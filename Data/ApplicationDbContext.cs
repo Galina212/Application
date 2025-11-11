@@ -10,27 +10,27 @@ namespace Application.Data
 		{
 		}
 
-		// 📚 Таблица с книги
+		//  Таблица с книги
 		public DbSet<Book> Books { get; set; }
 
-		// 👤 Таблица с читатели
+		//  Таблица с читатели
 		public DbSet<Reader> Readers { get; set; }
 
-		// 🔄 Таблица със заемания
+		//  Таблица със заемания
 		public DbSet<Borrowing> Borrowings { get; set; }
 
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
 		{
 			base.OnModelCreating(modelBuilder);
 
-			// 📖 Връзка: една книга може да участва в много заемания
+			//  Връзка: една книга може да участва в много заемания
 			modelBuilder.Entity<Borrowing>()
 				.HasOne(b => b.Book)
 				.WithMany() // (ако не искаш обратно свойство в Book)
 				.HasForeignKey(b => b.BookId)
 				.OnDelete(DeleteBehavior.Restrict);
 
-			// 👥 Връзка: един читател може да има много заемания
+			//  Връзка: един читател може да има много заемания
 			modelBuilder.Entity<Borrowing>()
 				.HasOne(b => b.Reader)
 				.WithMany(r => r.Borrowings) // навигационно свойство от Reader

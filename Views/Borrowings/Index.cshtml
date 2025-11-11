@@ -6,7 +6,7 @@
 
 <h2 class="text-primary mb-4">📚 Списък със заемания</h2>
 
-<!-- ✅ Bootstrap съобщения (Success / Error) -->
+<!--  Bootstrap съобщения (Success / Error) -->
 @if (TempData["SuccessMessage"] != null)
 {
     <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
@@ -24,12 +24,12 @@
     </div>
 }
 
-<!-- 🔘 Бутон за ново заемане -->
+<!--  Бутон за ново заемане -->
 <p>
     <a asp-action="Create" class="btn btn-success">➕ Ново заемане</a>
 </p>
 
-<!-- 📋 Таблица със заемания -->
+<!--  Таблица със заемания -->
 <table class="table table-bordered table-striped align-middle">
     <thead class="table-primary">
         <tr>
